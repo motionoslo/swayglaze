@@ -57,9 +57,12 @@ header nav{display:flex;flex-wrap:wrap;gap:28px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 12px}
 .card{display:flex;flex-direction:column;gap:12px;min-width:0}
 .card.feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:48px;row-gap:12px;align-content:end}
-.card.feature>.gallery{grid-column:1;grid-row:1/span 6}
+.card.feature{grid-template-rows:1fr repeat(6,auto) 1fr}
+.card.feature>.gallery{grid-column:1;grid-row:1/-1}
+.card.feature>.row{grid-row:2}.card.feature>.step{grid-row:3}.card.feature>p{grid-row:4}.card.feature>.result{grid-row:5}.card.feature>.use{grid-row:6}.card.feature>.shop{grid-row:7}
+.card.feature>:not(.gallery){justify-self:start;width:100%}
+.card.feature>.shop{width:auto}
 .card.feature>:not(.gallery){grid-column:2}
-.card.feature>.row{align-self:end}
 .card.feature .slide{aspect-ratio:4/3}
 .card.feature h3{font-size:22px}
 .card.feature .row{font-size:18px}
@@ -87,6 +90,8 @@ header nav{display:flex;flex-wrap:wrap;gap:28px}
 .card .step{font-size:12px;color:var(--ink-muted)}
 .card .result{font-size:14px;line-height:1.5}
 .card .result b{font-weight:500}
+.card .shop{align-self:flex-start;font-size:14px;border-bottom:1px solid var(--ink);padding-bottom:2px;margin-top:4px;min-height:24px}
+.card h3 a:hover{border-bottom:1px solid currentColor}
 .card .use{font-size:13px;display:inline-flex;align-items:center;gap:8px}
 .card .use::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink)}
 .card p{margin:0;font-size:14px;line-height:1.5;color:var(--ink-muted)}
@@ -158,7 +163,7 @@ footer .wrap{padding-top:80px;padding-bottom:32px;display:flex;flex-direction:co
 .fbot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;font-size:13px;color:var(--ink-soft)}
 .fbot img{height:40px;width:auto}
 
-@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card.feature{grid-template-columns:1fr}.card.feature>*{grid-column:1!important;grid-row:auto!important}.card.feature .slide{aspect-ratio:1/1}.card.feature .pshot img{padding:2%}}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card.feature{grid-template-columns:1fr;grid-template-rows:none}.card.feature>*{grid-column:1!important;grid-row:auto!important}.card.feature .slide{aspect-ratio:1/1}.card.feature .pshot img{padding:2%}}
 @media (max-width:700px){.grid{grid-template-columns:1fr}.hero{height:clamp(520px,72vh,680px)}.hero .hs-products{object-position:36% 30%!important}
   .ingr figure{min-height:420px}
   dl{grid-template-columns:1fr}
@@ -183,7 +188,7 @@ footer .wrap{padding-top:80px;padding-bottom:32px;display:flex;flex-direction:co
       <a href="#scent">scent</a>
       <a href="#about">about sway</a>
     </nav>
-    <a class="link" href="https://lyko.com/no" target="_blank" rel="noopener">get notified at lyko</a>
+    <a class="link" href="https://lyko.com/no/sway-glaze" target="_blank" rel="noopener">get notified at lyko</a>
   </div>
 </header>
 
@@ -215,11 +220,12 @@ footer .wrap{padding-top:80px;padding-bottom:32px;display:flex;flex-direction:co
           <button class="gnav next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           <div class="dots" aria-hidden="true"></div>
         </div>
-        <div class="row"><h3>multivitamin hair mask</h3><span>299 kr</span></div>
+        <div class="row"><h3><a href="https://lyko.com/no/sway-glaze" target="_blank" rel="noopener">multivitamin hair mask</a></h3><span>299 kr</span></div>
         <span class="step">02 treat</span>
         <p>intensive nourishment for dry, damaged hair, with a vegan keratin alternative, amino acids, avocado and wheat germ oil</p>
         <span class="result"><b>result:</b> silky, soft hair with a healthy-looking shine</span>
         <span class="use">use once or twice a week</span>
+        <a class="shop" href="https://lyko.com/no/sway-glaze" target="_blank" rel="noopener">shop at lyko</a>
       </article>
       <article class="card">
         <div class="gallery">
@@ -230,11 +236,12 @@ footer .wrap{padding-top:80px;padding-bottom:32px;display:flex;flex-direction:co
           <button class="gnav next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           <div class="dots" aria-hidden="true"></div>
         </div>
-        <div class="row"><h3>multivitamin shampoo</h3><span>299 kr</span></div>
+        <div class="row"><h3><a href="https://lyko.com/no/sway-glaze/sway-glaze-multivitamin-shampoo-250-ml" target="_blank" rel="noopener">multivitamin shampoo</a></h3><span>299 kr</span></div>
         <span class="step">01 cleanse</span>
         <p>gently cleanses hair and scalp, with biotin, vitamin b5 and inositol</p>
         <span class="result"><b>result:</b> fresh, soft hair and a healthy-looking scalp, for that juicy sway</span>
         <span class="use">suitable for daily use</span>
+        <a class="shop" href="https://lyko.com/no/sway-glaze/sway-glaze-multivitamin-shampoo-250-ml" target="_blank" rel="noopener">shop at lyko</a>
       </article>
       <article class="card">
         <div class="gallery">
@@ -245,11 +252,12 @@ footer .wrap{padding-top:80px;padding-bottom:32px;display:flex;flex-direction:co
           <button class="gnav next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           <div class="dots" aria-hidden="true"></div>
         </div>
-        <div class="row"><h3>multivitamin conditioner</h3><span>299 kr</span></div>
+        <div class="row"><h3><a href="https://lyko.com/no/sway-glaze/sway-glaze-multivitamin-conditioner-250-ml" target="_blank" rel="noopener">multivitamin conditioner</a></h3><span>299 kr</span></div>
         <span class="step">02 treat</span>
         <p>helps strengthen and soften with amino acids, a vegan keratin alternative and nourishing oils</p>
         <span class="result"><b>result:</b> smooth, glossy and hydrated lengths</span>
         <span class="use">suitable for daily use</span>
+        <a class="shop" href="https://lyko.com/no/sway-glaze/sway-glaze-multivitamin-conditioner-250-ml" target="_blank" rel="noopener">shop at lyko</a>
       </article>
       <article class="card">
         <div class="gallery">
@@ -260,11 +268,12 @@ footer .wrap{padding-top:80px;padding-bottom:32px;display:flex;flex-direction:co
           <button class="gnav next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           <div class="dots" aria-hidden="true"></div>
         </div>
-        <div class="row"><h3>hair oil serum</h3><span>299 kr</span></div>
+        <div class="row"><h3><a href="https://lyko.com/no/sway-glaze/sway-glaze-hair-oil-serum-50-ml" target="_blank" rel="noopener">hair oil serum</a></h3><span>299 kr</span></div>
         <span class="step">03 leave-in</span>
         <p>smooths frizz and adds shine, enriched with argan and jojoba oil, without weighing hair down</p>
         <span class="result"><b>result:</b> smoothed frizz and a glossy, polished finish, the final glaze</span>
         <span class="use">after washing, or anytime for a quick touch-up</span>
+        <a class="shop" href="https://lyko.com/no/sway-glaze/sway-glaze-hair-oil-serum-50-ml" target="_blank" rel="noopener">shop at lyko</a>
       </article>
     </div>
   </section>
@@ -344,7 +353,7 @@ footer .wrap{padding-top:80px;padding-bottom:32px;display:flex;flex-direction:co
       <div class="fnav">
         <nav aria-label="Products"><a href="#rutinen">the routine</a><a href="#ingredienser">ingredients</a><a href="#scent">scent</a></nav>
         <nav aria-label="About"><a href="#about">about sway glaze</a><a href="#sophie">sophie stray</a></nav>
-        <nav aria-label="Contact"><a href="mailto:social@motionoslo.com">contact</a><a href="https://lyko.com/no" target="_blank" rel="noopener">retailer: lyko</a></nav>
+        <nav aria-label="Contact"><a href="mailto:social@motionoslo.com">contact</a><a href="https://lyko.com/no/sway-glaze" target="_blank" rel="noopener">retailer: lyko</a></nav>
       </div>
     </div>
     <div class="fbot">
